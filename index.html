@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KOPPULA UDAY KIRAN - Student Portfolio</title>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="min-h-screen bg-[#f9f9f9] text-gray-800 font-sans selection:bg-[#005bbf]/10 selection:text-[#005bbf]">
+    
+    <!-- NAVIGATION BAR -->
+    <nav 
+      id="main-navbar"
+      class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#f9f9f9]/90 backdrop-blur-sm py-4"
+    >
+      <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between">
+        <!-- Brand Logo -->
+        <button 
+          id="nav-logo"
+          onclick="scrollToSection('home')"
+          class="flex items-center gap-2 cursor-pointer font-sans text-xl font-bold tracking-tight text-[#005bbf] hover:opacity-90 active:scale-95 transition-all"
+        >
+          <span>Portfolio</span>
+        </button>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-8">
+          <button
+            id="nav-link-home"
+            onclick="scrollToSection('home')"
+            class="cursor-pointer text-sm font-semibold tracking-tight transition-all relative py-1 hover:text-[#005bbf] text-[#005bbf]"
+          >
+            <span>Home</span>
+            <span id="nav-line-active-home" class="absolute bottom-0 left-0 right-0 h-0.5 bg-[#005bbf] rounded-full animate-fade-in" />
+          </button>
+          <button
+            id="nav-link-academics"
+            onclick="scrollToSection('academics')"
+            class="cursor-pointer text-sm font-semibold tracking-tight transition-all relative py-1 hover:text-[#005bbf] text-gray-600"
+          >
+            <span>Academics</span>
+            <span id="nav-line-active-academics" class="absolute bottom-0 left-0 right-0 h-0.5 bg-[#005bbf] rounded-full animate-fade-in hidden" />
+          </button>
+          <button
+            id="nav-link-projects"
+            onclick="scrollToSection('projects')"
+            class="cursor-pointer text-sm font-semibold tracking-tight transition-all relative py-1 hover:text-[#005bbf] text-gray-600"
+          >
+            <span>Projects</span>
+            <span id="nav-line-active-projects" class="absolute bottom-0 left-0 right-0 h-0.5 bg-[#005bbf] rounded-full animate-fade-in hidden" />
+          </button>
+          <button
+            id="nav-link-skills"
+            onclick="scrollToSection('skills')"
+            class="cursor-pointer text-sm font-semibold tracking-tight transition-all relative py-1 hover:text-[#005bbf] text-gray-600"
+          >
+            <span>Skills</span>
+            <span id="nav-line-active-skills" class="absolute bottom-0 left-0 right-0 h-0.5 bg-[#005bbf] rounded-full animate-fade-in hidden" />
+          </button>
+          <button
+            id="nav-link-contact"
+            onclick="scrollToSection('contact')"
+            class="cursor-pointer text-sm font-semibold tracking-tight transition-all relative py-1 hover:text-[#005bbf] text-gray-600"
+          >
+            <span>Contact</span>
+            <span id="nav-line-active-contact" class="absolute bottom-0 left-0 right-0 h-0.5 bg-[#005bbf] rounded-full animate-fade-in hidden" />
+          </button>
+        </div>
+
+        <!-- CTA Button (Desktop) -->
+        <div class="hidden md:block">
+          <button
+            id="nav-cta-btn"
+            onclick="scrollToSection('contact')"
+            class="px-5 py-2 bg-[#005bbf] hover:bg-[#1A73E8] text-white text-sm font-semibold rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all"
+          >
+            Hire Me
+          </button>
+        </div>
+
+        <!-- Hamburger Menu Toggle (Mobile) -->
+        <button
+          id="mobile-menu-toggle"
+          class="p-1 md:hidden text-gray-600 hover:text-[#005bbf] hover:bg-gray-100 rounded-lg transition-colors focus:outline-none"
+        >
+          <!-- Menu Icon -->
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- Close Icon (Hidden by default) -->
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer (Hidden by default) -->
+      <div id="mobile-menu-drawer" class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-100 px-6 py-5 shadow-lg flex flex-col gap-4 animate-fade-in hidden">
+        <button
+          id="mobile-nav-link-home"
+          onclick="scrollToSection('home')"
+          class="text-left text-base font-semibold py-2 transition-colors text-[#005bbf] border-l-2 border-[#005bbf] pl-2"
+        >
+          Home
+        </button>
+        <button
+          id="mobile-nav-link-academics"
+          onclick="scrollToSection('academics')"
+          class="text-left text-base font-semibold py-2 transition-colors text-gray-600 hover:text-[#005bbf]"
+        >
+          Academics
+        </button>
+        <button
+          id="mobile-nav-link-projects"
+          onclick="scrollToSection('projects')"
+          class="text-left text-base font-semibold py-2 transition-colors text-gray-600 hover:text-[#005bbf]"
+        >
+          Projects
+        </button>
+        <button
+          id="mobile-nav-link-skills"
+          onclick="scrollToSection('skills')"
+          class="text-left text-base font-semibold py-2 transition-colors text-gray-600 hover:text-[#005bbf]"
+        >
+          Skills
+        </button>
+        <button
+          id="mobile-nav-link-contact"
+          onclick="scrollToSection('contact')"
+          class="text-left text-base font-semibold py-2 transition-colors text-gray-600 hover:text-[#005bbf]"
+        >
+          Contact
+        </button>
+        <div class="flex flex-col gap-3 pt-3 border-t border-gray-100">
+          <button
+            id="mobile-cv-btn"
+            onclick="openCVModal(false)"
+            class="w-full py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-center font-semibold text-sm rounded-lg transition-colors"
+          >
+            View Full CV
+          </button>
+          <button
+            id="mobile-cta-btn"
+            onclick="scrollToSection('contact')"
+            class="w-full py-2.5 bg-[#005bbf] hover:bg-[#1A73E8] text-white text-center font-semibold text-sm rounded-lg transition-colors shadow-sm"
+          >
+            Hire Me
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN PORTFOLIO BODY -->
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-[#f9f9f9] to-white">
+      <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left text content block -->
+        <div class="lg:col-span-7 text-center flex flex-col items-center space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 border border-blue-200/50 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-[#005bbf] animate-pulse"></span>
+            <span class="text-[11px] font-bold text-[#005bbf] uppercase tracking-wider font-mono">AI & Data Science Student</span>
+          </div>
+          
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.1] font-sans">
+            <span class="text-[#005bbf]">KOPPULA UDAY KIRAN</span>
+          </h1>
+          
+          <p class="text-lg text-gray-500 font-medium max-w-2xl leading-relaxed">
+            Motivated B.Tech AI & Data Science student with strong interest in programming, problem solving, and emerging technologies. Seeking an internship to apply Python, Data Structures & Algorithms, and AI fundamentals.
+          </p>
+          
+          <!-- Hero Action CTAs -->
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <button
+              id="hero-download-cv-btn"
+              onclick="openCVModal(true)"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-[#005bbf] hover:bg-[#1A73E8] text-white font-semibold text-sm rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Download CV / Print</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual profile picture block -->
+        <div class="lg:col-span-5 flex items-center justify-center">
+          <div class="relative w-full max-w-[420px] aspect-[3/4] rounded-2xl overflow-hidden group shadow-xl">
+            <!-- Profile Image loaded dynamically from Base64 -->
+            <img 
+              id="hero-profile-image"
+              alt="Koppula Uday Kiran"
+              class="w-full h-full object-cover select-none transition-transform duration-700 group-hover:scale-105"
+              referrerpolicy="no-referrer"
+            />
+            
+            <!-- Gradient overlay for depth -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-95 group-hover:opacity-100 transition-opacity duration-300" />
+
+            <!-- Floating Profile Info Overlap badge -->
+            <div 
+              id="profile-overlay-badge"
+              class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md rounded-xl p-4 shadow-lg border border-white/40 flex items-center justify-between"
+            >
+              <div class="space-y-0.5">
+                <p class="text-[10px] font-bold tracking-widest text-[#005bbf] uppercase">Name</p>
+                <p class="text-gray-900 font-bold text-base font-sans leading-tight">KOPPULA UDAY KIRAN</p>
+              </div>
+              <div class="flex items-center gap-2 px-2.5 py-1.5 bg-blue-50/80 rounded-lg border border-blue-100">
+                <svg class="w-4 h-4 text-[#005bbf]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span class="text-[11px] font-bold text-[#005bbf] tracking-tight font-mono">VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ACADEMICS SECTION -->
+    <section id="academics" class="py-20 md:py-24 bg-white border-t border-b border-gray-150/50">
+      <div class="max-w-[1200px] mx-auto px-6">
+        
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-16">
+          <p class="text-xs font-bold text-[#005bbf] uppercase tracking-widest font-mono">Academic Background</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight font-sans">Education & Honors</h2>
+          <div class="h-1 w-12 bg-[#005bbf] rounded-full mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Left side: Vel Tech Institution Profile Card -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-[#f9f9f9] border border-gray-200/60 rounded-2xl p-6 sm:p-8 hover:shadow-md transition-all text-left relative overflow-hidden group">
+              <!-- Corner Decorative Accent -->
+              <div class="absolute top-0 right-0 w-24 h-24 bg-[#005bbf]/5 rounded-bl-full transition-all group-hover:scale-110"></div>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6 text-[#005bbf]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 leading-snug">Vel Tech Rangarajan Dr. Sagunthala R&D Institute</h3>
+                  <p class="text-xs text-gray-400 font-bold uppercase tracking-wider font-mono mt-0.5">Chennai, India</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div class="border-l-2 border-gray-200 pl-4 py-1 space-y-1">
+                  <p class="text-sm font-semibold text-gray-400 font-mono">Degree & Specialization</p>
+                  <p class="text-base font-extrabold text-[#005bbf]">B.Tech in Artificial Intelligence & Data Science</p>
+                </div>
+                <div class="border-l-2 border-gray-200 pl-4 py-1 space-y-1">
+                  <p class="text-sm font-semibold text-gray-400 font-mono">Academic Timeline</p>
+                  <p class="text-base font-extrabold text-gray-800">2026 — Present</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Highlights & CGPA Key Metrics -->
+          <div class="lg:col-span-5 space-y-6">
+            <h3 class="text-lg font-bold text-gray-900 text-left border-b border-gray-150 pb-2 flex items-center gap-2">
+              <svg class="w-5 h-5 text-[#005bbf]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Academic Highlights</span>
+            </h3>
+
+            <!-- Highlights items list -->
+            <div id="academic-highlights-list" class="space-y-4 text-left">
+              <div class="flex items-start gap-4 p-4 rounded-xl border border-gray-150/40 bg-[#f9f9f9]/50 hover:bg-white transition-all">
+                <span class="w-2 h-2 rounded-full bg-[#005bbf] shrink-0 mt-2"></span>
+                <p class="text-sm font-semibold text-gray-700">2nd Year (4th Semester) | CGPA: 8.8 / 10</p>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-xl border border-gray-150/40 bg-[#f9f9f9]/50 hover:bg-white transition-all">
+                <span class="w-2 h-2 rounded-full bg-[#005bbf] shrink-0 mt-2"></span>
+                <p class="text-sm font-semibold text-gray-700">Strong foundation in Python & Programming Logic</p>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-xl border border-gray-150/40 bg-[#f9f9f9]/50 hover:bg-white transition-all">
+                <span class="w-2 h-2 rounded-full bg-[#005bbf] shrink-0 mt-2"></span>
+                <p class="text-sm font-semibold text-gray-700">Quick Learner with Teamwork and Debugging skills</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-20 md:py-24 bg-[#f9f9f9]">
+      <div class="max-w-[1200px] mx-auto px-6">
+        
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+          <p class="text-xs font-bold text-[#005bbf] uppercase tracking-widest font-mono">Undergrad Research & Build Gallery</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight font-sans">Featured Projects</h2>
+          <div class="h-1 w-12 bg-[#005bbf] rounded-full mx-auto mt-4"></div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+          <button
+            id="filter-btn-all"
+            class="px-5 py-2.5 rounded-lg text-sm font-bold shadow-md tracking-tight transition-all bg-[#005bbf] text-white"
+          >
+            All Projects
+          </button>
+          <button
+            id="filter-btn-academic"
+            class="px-5 py-2.5 rounded-lg text-sm font-bold tracking-tight transition-all text-gray-600 hover:bg-gray-100 hover:text-gray-950"
+          >
+            Academic Projects
+          </button>
+          <button
+            id="filter-btn-hackathon"
+            class="px-5 py-2.5 rounded-lg text-sm font-bold tracking-tight transition-all text-gray-600 hover:bg-gray-100 hover:text-gray-950"
+          >
+            Hackathons
+          </button>
+          <button
+            id="filter-btn-internship"
+            class="px-5 py-2.5 rounded-lg text-sm font-bold tracking-tight transition-all text-gray-600 hover:bg-gray-100 hover:text-gray-950"
+          >
+            Internships
+          </button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- PROJECT 1: Password Generator -->
+          <div id="project-card-password-generator" class="group bg-white rounded-2xl overflow-hidden border border-gray-150/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full text-left">
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="px-2 py-0.5 bg-blue-50 text-[#005bbf] text-[10px] font-bold font-mono tracking-wide uppercase rounded border border-blue-100/30">
+                    PYTHON UTILITY
+                  </span>
+                  <span class="text-[11px] text-gray-400 font-mono font-bold uppercase tracking-wide">
+                    Independent Project
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-[#005bbf] transition-colors leading-tight">
+                  Password Generator
+                </h3>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                  Generates secure random passwords based on user-defined criteria using Python's random module and list manipulation.
+                </p>
+                
+                <!-- What I Learned callout block -->
+                <div class="mt-3 p-3 bg-blue-50/40 rounded-xl border border-blue-100/50 text-xs text-slate-700 leading-relaxed">
+                  <strong class="text-[#005bbf] font-sans block mb-0.5">What I Learned:</strong>
+                  "This project taught me how to handle edge cases in user input and use Python's random module effectively."
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Python</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Lists</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Random</span>
+                </div>
+                
+                <!-- Redirect Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="https://github.com/udaykiranhere/Password-generator"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="py-2.5 bg-[#005bbf] hover:bg-[#1A73E8] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-all text-center flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
+                  >
+                    <span>GitHub</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                  <button
+                    onclick="openCaseStudy('password-generator')"
+                    class="py-2.5 bg-gray-50 hover:bg-gray-100 text-gray-750 text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-200 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <span>Case Study</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: Caesar Cipher -->
+          <div id="project-card-caesar-cipher" class="group bg-white rounded-2xl overflow-hidden border border-gray-150/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full text-left">
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="px-2 py-0.5 bg-blue-50 text-[#005bbf] text-[10px] font-bold font-mono tracking-wide uppercase rounded border border-blue-100/30">
+                    CRYPTOGRAPHY
+                  </span>
+                  <span class="text-[11px] text-gray-400 font-mono font-bold uppercase tracking-wide">
+                    Independent Project
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-[#005bbf] transition-colors leading-tight">
+                  Caesar Cipher
+                </h3>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                  Encodes and decodes messages using the Caesar Cipher algorithm — a classic intro to cryptography.
+                </p>
+                
+                <!-- What I Learned callout block -->
+                <div class="mt-3 p-3 bg-blue-50/40 rounded-xl border border-blue-100/50 text-xs text-slate-700 leading-relaxed">
+                  <strong class="text-[#005bbf] font-sans block mb-0.5">What I Learned:</strong>
+                  "This project taught me how to work with ASCII values, character shift logic, and design reusable functions in Python."
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Python</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Functions</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Conditionals</span>
+                </div>
+                
+                <!-- Redirect Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="https://github.com/udaykiranhere/Caesar-Cipher"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="py-2.5 bg-[#005bbf] hover:bg-[#1A73E8] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-all text-center flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
+                  >
+                    <span>GitHub</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                  <button
+                    onclick="openCaseStudy('caesar-cipher')"
+                    class="py-2.5 bg-gray-50 hover:bg-gray-100 text-gray-750 text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-200 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <span>Case Study</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: Hangman Game -->
+          <div id="project-card-hangman-game" class="group bg-white rounded-2xl overflow-hidden border border-gray-150/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full text-left">
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="px-2 py-0.5 bg-blue-50 text-[#005bbf] text-[10px] font-bold font-mono tracking-wide uppercase rounded border border-blue-100/30">
+                    INTERACTIVE GAME
+                  </span>
+                  <span class="text-[11px] text-gray-400 font-mono font-bold uppercase tracking-wide">
+                    Independent Project
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-[#005bbf] transition-colors leading-tight">
+                  Hangman Game
+                </h3>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                  A fully playable command-line Hangman game with random word selection, lives tracking, and ASCII art.
+                </p>
+                
+                <!-- What I Learned callout block -->
+                <div class="mt-3 p-3 bg-blue-50/40 rounded-xl border border-blue-100/50 text-xs text-slate-700 leading-relaxed">
+                  <strong class="text-[#005bbf] font-sans block mb-0.5">What I Learned:</strong>
+                  "This project taught me how to structure an interactive game loop and track state changes dynamically in memory."
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Python</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Loops</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Conditionals</span>
+                </div>
+                
+                <!-- Redirect Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="https://github.com/udaykiranhere/Hangman-game"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="py-2.5 bg-[#005bbf] hover:bg-[#1A73E8] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-all text-center flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
+                  >
+                    <span>GitHub</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                  <button
+                    onclick="openCaseStudy('hangman-game')"
+                    class="py-2.5 bg-gray-50 hover:bg-gray-100 text-gray-750 text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-200 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <span>Case Study</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 4: Rock Paper Scissors -->
+          <div id="project-card-rock-paper-scissors" class="group bg-white rounded-2xl overflow-hidden border border-gray-150/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full text-left">
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="px-2 py-0.5 bg-blue-50 text-[#005bbf] text-[10px] font-bold font-mono tracking-wide uppercase rounded border border-blue-100/30">
+                    GAME THEORY
+                  </span>
+                  <span class="text-[11px] text-gray-400 font-mono font-bold uppercase tracking-wide">
+                    Independent Project
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-[#005bbf] transition-colors leading-tight">
+                  Rock Paper Scissors
+                </h3>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                  Classic RPC game against the computer with randomized CPU choice and win/loss logic.
+                </p>
+                
+                <!-- What I Learned callout block -->
+                <div class="mt-3 p-3 bg-blue-50/40 rounded-xl border border-blue-100/50 text-xs text-slate-700 leading-relaxed">
+                  <strong class="text-[#005bbf] font-sans block mb-0.5">What I Learned:</strong>
+                  "This project taught me how to evaluate multi-condition boolean logic and simulate basic computerized opponents using randomized choice systems."
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Python</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Random</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Conditionals</span>
+                </div>
+                
+                <!-- Redirect Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="https://github.com/udaykiranhere/Rock-Paper-scissor"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="py-2.5 bg-[#005bbf] hover:bg-[#1A73E8] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-all text-center flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
+                  >
+                    <span>GitHub</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                  <button
+                    onclick="openCaseStudy('rock-paper-scissors')"
+                    class="py-2.5 bg-gray-50 hover:bg-gray-100 text-gray-750 text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-200 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <span>Case Study</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 5: Tip Calculator -->
+          <div id="project-card-tip-calculator" class="group bg-white rounded-2xl overflow-hidden border border-gray-150/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full text-left">
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="px-2 py-0.5 bg-blue-50 text-[#005bbf] text-[10px] font-bold font-mono tracking-wide uppercase rounded border border-blue-100/30">
+                    MATH UTILITY
+                  </span>
+                  <span class="text-[11px] text-gray-400 font-mono font-bold uppercase tracking-wide">
+                    Independent Project
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-[#005bbf] transition-colors leading-tight">
+                  Tip Calculator
+                </h3>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                  Splits restaurant bills and calculates tips per person based on user input.
+                </p>
+                
+                <!-- What I Learned callout block -->
+                <div class="mt-3 p-3 bg-blue-50/40 rounded-xl border border-blue-100/50 text-xs text-slate-700 leading-relaxed">
+                  <strong class="text-[#005bbf] font-sans block mb-0.5">What I Learned:</strong>
+                  "This project taught me how to parse string inputs into floating-point numbers and format numeric outcomes with exact decimal precision in Python."
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Python</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">User Input</span>
+                  <span class="px-2 py-0.5 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded">Math</span>
+                </div>
+                
+                <!-- Redirect Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="https://github.com/udaykiranhere/Tip-Calculator"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="py-2.5 bg-[#005bbf] hover:bg-[#1A73E8] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-all text-center flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
+                  >
+                    <span>GitHub</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                  <button
+                    onclick="openCaseStudy('tip-calculator')"
+                    class="py-2.5 bg-gray-50 hover:bg-gray-100 text-gray-750 text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-200 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <span>Case Study</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hackathons Grid Container (shown when the "Hackathons" tab is clicked) -->
+        <div id="hackathons-container" class="hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- HACKATHON 1: Smart India Hackathon -->
+          <div id="hackathon-card-sih" class="group bg-white rounded-2xl overflow-hidden border border-gray-150/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full text-left">
+            <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5 h-full">
+              <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <span class="text-3xl">🏅</span>
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-[#005bbf] transition-colors leading-tight">
+                      Smart India Hackathon (SIH)
+                    </h3>
+                    <p class="text-[11px] sm:text-xs font-bold text-gray-400 font-mono uppercase tracking-wide">
+                      National Level | Govt. of India
+                    </p>
+                  </div>
+                </div>
+                
+                <div class="p-4 bg-blue-50/20 rounded-xl border border-blue-100/30 text-xs sm:text-sm text-slate-700 space-y-1.5 font-sans">
+                  <div><strong class="text-gray-900">Organized by:</strong> Government of India / AICTE</div>
+                  <div><strong class="text-gray-900">Level:</strong> National</div>
+                  <div><strong class="text-gray-900">Status:</strong> Participant (Selected to participate)</div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-gray-500 leading-relaxed text-justify">
+                  Competed in India's largest national-level hackathon, collaborating in a team to develop a solution for a real-world government problem statement. Gained experience in rapid prototyping, team coordination, and presenting technical ideas under pressure.
+                </p>
+              </div>
+
+              <div class="pt-3">
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">Team project</span>
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">Problem solving</span>
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">Rapid prototyping</span>
+                </div>
+                
+                <a
+                  href="https://github.com/udaykiranhere"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="w-full py-2.5 bg-gray-50 hover:bg-[#005bbf]/10 text-[#005bbf] text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-200/50 hover:border-[#005bbf]/35 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                >
+                  <span>View GitHub Profile</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- HACKATHON 2: Amazon Gen AI Hackathon -->
+          <div id="hackathon-card-aws" class="group bg-white rounded-2xl overflow-hidden border border-gray-150/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full text-left">
+            <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5 h-full">
+              <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <span class="text-3xl">🏅</span>
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-[#005bbf] transition-colors leading-tight">
+                      Amazon Gen AI Hackathon
+                    </h3>
+                    <p class="text-[11px] sm:text-xs font-bold text-gray-400 font-mono uppercase tracking-wide">
+                      National Level | Amazon AWS
+                    </p>
+                  </div>
+                </div>
+                
+                <div class="p-4 bg-blue-50/20 rounded-xl border border-blue-100/30 text-xs sm:text-sm text-slate-700 space-y-1.5 font-sans">
+                  <div><strong class="text-gray-900">Organized by:</strong> Amazon Web Services (AWS)</div>
+                  <div><strong class="text-gray-900">Level:</strong> National / Online</div>
+                  <div><strong class="text-gray-900">Status:</strong> Participant</div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-gray-500 leading-relaxed text-justify">
+                  Participated in Amazon's Generative AI hackathon, exploring cloud-based AI solutions and building with AWS tools. Strengthened understanding of Gen AI application development and collaborative problem-solving.
+                </p>
+              </div>
+
+              <div class="pt-3">
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">Gen AI</span>
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">Cloud</span>
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">Collaborative development</span>
+                </div>
+                
+                <a
+                  href="https://github.com/udaykiranhere"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="w-full py-2.5 bg-gray-50 hover:bg-[#005bbf]/10 text-[#005bbf] text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-200/50 hover:border-[#005bbf]/35 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                >
+                  <span>View GitHub Profile</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Internships Container (shown when the "Internships" tab is clicked) -->
+        <div id="internships-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          
+          <!-- INTERNSHIP 1: Pavishree Design -->
+          <div id="internship-card-pavishree" class="group bg-white rounded-2xl overflow-hidden border border-gray-150/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full text-left md:col-span-2">
+            <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5 h-full">
+              <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="text-3xl">💼</span>
+                    <div>
+                      <h3 class="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-[#005bbf] transition-colors leading-tight">
+                        Web Development & Gen AI Intern
+                      </h3>
+                      <p class="text-[11px] sm:text-xs font-bold text-gray-400 font-mono uppercase tracking-wide flex items-center gap-1.5 mt-1">
+                        <span>🏢 Pavishree Design</span>
+                        <span class="text-gray-300">•</span>
+                        <span>Vizag, Andhra Pradesh</span>
+                      </p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200 w-fit self-start sm:self-center">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                    Ongoing
+                  </span>
+                </div>
+                
+                <div class="p-4 bg-blue-50/20 rounded-xl border border-blue-100/30 text-xs sm:text-sm text-slate-700 space-y-2 font-sans">
+                  <div>
+                    <strong class="text-gray-900 block mb-1">Role Overview:</strong>
+                    Working on web development projects integrated with Generative AI, contributing to real-world client solutions at a design-focused agency.
+                  </div>
+                  <div class="pt-2 border-t border-gray-100/80">
+                    <strong class="text-gray-900 block mb-1.5">What I'm Working On:</strong>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 pl-1">
+                      <li>Building/maintaining web pages using HTML, CSS, JavaScript</li>
+                      <li>Integrating Gen AI tools/APIs into web workflows</li>
+                      <li>Collaborating with designers on UI implementation</li>
+                      <li>Exploring prompt engineering in real project contexts</li>
+                    </ul>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="pt-3">
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">HTML</span>
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">CSS</span>
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">JavaScript</span>
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">Gen AI</span>
+                  <span class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-bold font-mono tracking-wide rounded-md">Prompt Engineering</span>
+                </div>
+                
+                <a
+                  href="https://github.com/udaykiranhere"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="w-full py-2.5 bg-gray-50 hover:bg-[#005bbf]/10 text-[#005bbf] text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-200/50 hover:border-[#005bbf]/35 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                >
+                  <span>View GitHub Profile</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS & CERTIFICATIONS SECTION -->
+    <section id="skills" class="py-20 md:py-24 bg-white border-t border-b border-gray-150/50">
+      <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Side: Programming Proficiencies List -->
+        <div class="lg:col-span-6 space-y-8">
+          <div class="text-left space-y-3">
+            <p class="text-xs font-bold text-[#005bbf] uppercase tracking-widest font-mono">Expertise Engine</p>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight font-sans">Technical Proficiencies</h2>
+            <div class="h-1 w-12 bg-[#005bbf] rounded-full mt-4"></div>
+          </div>
+
+          <!-- Skills block categories -->
+          <div class="space-y-6">
+            
+            <div class="space-y-3 text-left">
+              <h3 class="text-xs font-bold text-gray-400 font-mono uppercase tracking-widest">Programming Languages</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">Python</span>
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">JavaScript</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-left">
+              <h3 class="text-xs font-bold text-gray-400 font-mono uppercase tracking-widest">Learning & Specialization</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">Data Structures & Algorithms</span>
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">Prompt Engineering</span>
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">Frontend Developer</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-left">
+              <h3 class="text-xs font-bold text-gray-400 font-mono uppercase tracking-widest">Core Skills</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">Problem Solving</span>
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">Logical Thinking</span>
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">Debugging</span>
+                <span class="px-3.5 py-2 bg-[#f9f9f9] text-gray-700 text-xs font-bold border border-gray-150 rounded-xl hover:border-[#005bbf]/30 transition-all">Teamwork</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="pt-2 text-left">
+            <button
+              onclick="openCVModal(false)"
+              class="inline-flex items-center gap-2 text-sm font-bold text-[#005bbf] hover:text-[#1A73E8] transition-colors group cursor-pointer"
+            >
+              <span>View full competency list in CV</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Certifications List Cards -->
+        <div class="lg:col-span-6 space-y-8">
+          <div class="text-left space-y-3">
+            <p class="text-xs font-bold text-[#005bbf] uppercase tracking-widest font-mono">Professional Credentials</p>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight font-sans">Certifications</h2>
+            <div class="h-1 w-12 bg-[#005bbf] rounded-full mt-4"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
+            
+            <!-- CERTIFICATION 1: AWS -->
+            <div 
+              onclick="openAwsCertModal()" 
+              class="bg-[#f9f9f9] rounded-2xl p-5 border border-gray-150/80 hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between h-full group relative overflow-hidden cursor-pointer"
+            >
+              <div class="space-y-4">
+                <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-sm font-bold text-gray-900 leading-tight group-hover:text-[#005bbf] transition-colors">
+                    AWS Academy Graduate - Generative AI Foundations
+                  </h3>
+                  <p class="text-[11px] font-bold text-gray-400 font-mono uppercase tracking-wide">AWS Academy</p>
+                  <p class="text-[11px] font-semibold text-gray-400">Sep 10, 2025</p>
+                </div>
+              </div>
+              <div class="pt-6 border-t border-gray-150/50 mt-4 flex items-center justify-between">
+                <span class="text-[10px] font-bold text-[#005bbf] font-mono tracking-tight uppercase flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Badge
+                </span>
+                <button 
+                  onclick="event.stopPropagation(); openAwsCertModal();" 
+                  class="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-blue-50 text-xs font-bold text-[#005bbf] border border-gray-200 hover:border-[#005bbf] rounded-lg transition-colors cursor-pointer"
+                  title="View Certificate"
+                >
+                  <span>View Badge</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- CERTIFICATION 2: Infosys Python -->
+            <div 
+              onclick="openInfosysCertModal()" 
+              class="bg-[#f9f9f9] rounded-2xl p-5 border border-gray-150/80 hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between h-full group relative overflow-hidden cursor-pointer"
+            >
+              <div class="space-y-4">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-[#005bbf]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-sm font-bold text-gray-900 leading-tight group-hover:text-[#005bbf] transition-colors">
+                    Python Concurrent Programming
+                  </h3>
+                  <p class="text-[11px] font-bold text-gray-400 font-mono uppercase tracking-wide">Infosys Springboard</p>
+                  <p class="text-[11px] font-semibold text-gray-400">Oct 18, 2025</p>
+                </div>
+              </div>
+              <div class="pt-6 border-t border-gray-150/50 mt-4 flex items-center justify-between">
+                <span class="text-[10px] font-bold text-[#005bbf] font-mono tracking-tight uppercase flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Certificate
+                </span>
+                <button 
+                  onclick="event.stopPropagation(); openInfosysCertModal();" 
+                  class="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-blue-50 text-xs font-bold text-[#005bbf] border border-gray-200 hover:border-[#005bbf] rounded-lg transition-colors cursor-pointer"
+                  title="View Certificate"
+                >
+                  <span>View Cert</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 md:py-24 bg-[#f9f9f9]">
+      <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Side: Details description -->
+        <div class="lg:col-span-5 space-y-6 text-left">
+          <div class="space-y-3">
+            <p class="text-xs font-bold text-[#005bbf] uppercase tracking-widest font-mono">Let's Connect</p>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight font-sans">Get In Touch</h2>
+            <div class="h-1 w-12 bg-[#005bbf] rounded-full mt-4"></div>
+          </div>
+          
+          <p class="text-sm text-gray-500 font-semibold leading-relaxed">
+            Interested in hiring me for an internship or discussing a project collaboration? Send me a message using the form or feel free to contact me directly using any of the networks below.
+          </p>
+
+          <!-- Direct details -->
+          <div class="space-y-4 pt-4">
+            <div 
+              onclick="window.location.href = 'mailto:udaykiran10201@gmail.com';"
+              class="flex items-center gap-4 p-4 bg-white border border-gray-150 rounded-xl hover:shadow-md hover:border-[#005bbf]/30 transition-all group cursor-pointer"
+            >
+              <div class="w-10 h-10 bg-blue-50 group-hover:bg-[#005bbf] rounded-xl flex items-center justify-center shrink-0 transition-colors">
+                <svg class="w-5 h-5 text-[#005bbf] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="text-left space-y-0.5">
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-none font-mono">Email Address</p>
+                <p class="text-gray-900 font-bold text-sm tracking-tight leading-tight">udaykiran10201@gmail.com</p>
+              </div>
+            </div>
+
+            <a href="tel:+919063766914" class="flex items-center gap-4 p-4 bg-white border border-gray-150 rounded-xl hover:shadow-md hover:border-[#005bbf]/30 transition-all group">
+              <div class="w-10 h-10 bg-emerald-50 group-hover:bg-emerald-500 rounded-xl flex items-center justify-center shrink-0 transition-colors">
+                <svg class="w-5 h-5 text-emerald-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div class="text-left space-y-0.5">
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-none font-mono">Phone Number</p>
+                <p class="text-gray-900 font-bold text-sm tracking-tight leading-tight">+91 9063766914</p>
+              </div>
+            </a>
+
+            <!-- Social Networks / Let's Connect Row with Branding Icons -->
+            <div class="pt-4 border-t border-gray-150 mt-4 space-y-3">
+              <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest font-mono font-bold text-gray-400">Social Profiles</p>
+              <div class="flex items-center gap-3">
+                <a 
+                  id="contact-social-linkedin"
+                  href="https://www.linkedin.com/in/k-uday-kiran-a76a61334/"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="w-11 h-11 bg-white border border-gray-150 rounded-xl flex items-center justify-center hover:shadow-md hover:border-[#0077b5]/30 hover:bg-[#0077b5]/5 text-gray-500 hover:text-[#0077b5] transition-all active:scale-95 group"
+                  title="LinkedIn Profile"
+                >
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a 
+                  id="contact-social-github"
+                  href="https://github.com/udaykiranhere"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="w-11 h-11 bg-white border border-gray-150 rounded-xl flex items-center justify-center hover:shadow-md hover:border-black/30 hover:bg-black/5 text-gray-500 hover:text-black transition-all active:scale-95 group"
+                  title="GitHub Profile"
+                >
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                  </svg>
+                </a>
+                <a 
+                  id="contact-social-x"
+                  href="https://x.com/udaykiranhere_7"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="w-11 h-11 bg-white border border-gray-150 rounded-xl flex items-center justify-center hover:shadow-md hover:border-black/30 hover:bg-black/5 text-gray-500 hover:text-black transition-all active:scale-95 group"
+                  title="X Profile"
+                >
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Contact Form Card -->
+        <div class="lg:col-span-7">
+          <div class="bg-white border border-gray-200/70 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <form id="contact-form" class="space-y-5 text-left">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-1.5">
+                  <label for="contact-name" class="text-xs font-bold text-gray-400 font-mono uppercase tracking-widest">Full Name</label>
+                  <input 
+                    id="contact-name"
+                    type="text" 
+                    required 
+                    placeholder="Enter your name"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold tracking-tight text-gray-800 placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#005bbf] transition-all"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="contact-email" class="text-xs font-bold text-gray-400 font-mono uppercase tracking-widest">Email Address</label>
+                  <input 
+                    id="contact-email"
+                    type="email" 
+                    required 
+                    placeholder="Enter your email"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold tracking-tight text-gray-800 placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#005bbf] transition-all"
+                  />
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <label for="contact-message" class="text-xs font-bold text-gray-400 font-mono uppercase tracking-widest">Message</label>
+                <textarea 
+                  id="contact-message"
+                  required 
+                  rows="4" 
+                  placeholder="Tell me about your project or role..."
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold tracking-tight text-gray-800 placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#005bbf] transition-all"
+                ></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button
+                  id="contact-submit-btn"
+                  type="submit"
+                  class="w-full sm:w-auto px-8 py-3 bg-[#005bbf] hover:bg-[#1A73E8] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all text-center cursor-pointer"
+                >
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-155 py-8">
+      <div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <span class="font-sans font-extrabold text-lg text-[#005bbf]">Portfolio</span>
+          <span class="text-gray-400 hidden sm:inline">|</span>
+          <p class="text-xs text-gray-500 font-medium">
+            © 2026 Student Portfolio. All rights reserved.
+          </p>
+        </div>
+
+        <!-- Social and text links -->
+        <div class="flex items-center gap-3">
+          <a 
+            id="footerlink-linkedin"
+            href="https://www.linkedin.com/in/k-uday-kiran-a76a61334/"
+            target="_blank"
+            rel="noreferrer"
+            class="w-8 h-8 bg-gray-50 border border-gray-200 hover:border-[#0077b5]/30 hover:bg-[#0077b5]/5 hover:text-[#0077b5] text-gray-500 rounded-lg flex items-center justify-center transition-all active:scale-95"
+            title="LinkedIn Profile"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <a 
+            id="footerlink-github"
+            href="https://github.com/udaykiranhere"
+            target="_blank"
+            rel="noreferrer"
+            class="w-8 h-8 bg-gray-50 border border-gray-200 hover:border-black/30 hover:bg-black/5 hover:text-black text-gray-500 rounded-lg flex items-center justify-center transition-all active:scale-95"
+            title="GitHub Profile"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+            </svg>
+          </a>
+          <a 
+            id="footerlink-twitter"
+            href="https://x.com/udaykiranhere_7"
+            target="_blank"
+            rel="noreferrer"
+            class="w-8 h-8 bg-gray-50 border border-gray-200 hover:border-black/30 hover:bg-black/5 hover:text-black text-gray-500 rounded-lg flex items-center justify-center transition-all active:scale-95"
+            title="X Profile"
+          >
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- INTERACTIVE CASE STUDY MODAL OVERLAY -->
+    <div 
+      id="case-study-modal" 
+      class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto hidden animate-fade-in"
+    >
+      <div 
+        id="case-study-modal-content"
+        class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] md:max-h-[85vh] animate-scale-up"
+      >
+        <!-- Modal Toolbar Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-150 bg-gray-50 shrink-0">
+          <div class="space-y-0.5 text-left">
+            <span id="modal-project-timeline" class="text-[10px] font-bold tracking-widest text-[#005bbf] uppercase font-mono">ACADEMIC PROJECT</span>
+            <h2 id="modal-project-title" class="text-lg font-extrabold text-gray-900 tracking-tight leading-tight">Coffee Machine Simulation</h2>
+          </div>
+          <button 
+            id="modal-close-btn"
+            class="p-1.5 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 transition-all cursor-pointer"
+          >
+            <!-- Close Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Scrolling Content -->
+        <div class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-left">
+          
+          <!-- Institution / Origin label -->
+          <div class="p-4 bg-gray-50 rounded-xl border border-gray-150/40 space-y-0.5">
+            <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase font-mono">Institution / Context</p>
+            <p id="modal-project-institution" class="text-sm font-bold text-gray-800 leading-tight">Independent Project</p>
+          </div>
+
+          <!-- Overview -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest font-mono">Overview & Purpose</h4>
+            <p id="modal-project-overview" class="text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">
+              Coffee Machine Simulation is a comprehensive terminal-based software application...
+            </p>
+          </div>
+
+          <!-- Two-column Role / Results details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest font-mono">My Role</h4>
+              <p id="modal-project-role" class="text-xs sm:text-sm text-slate-700 font-semibold leading-tight">Solo Developer</p>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest font-mono">Project Outcome</h4>
+              <p id="modal-project-results" class="text-xs sm:text-sm text-slate-700 leading-relaxed">Flawlessly executes concurrent client orders...</p>
+            </div>
+          </div>
+
+          <!-- Contributions List -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest font-mono">Key Contributions</h4>
+            <ul id="modal-project-contributions" class="space-y-2.5">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+
+          <!-- Impact summary -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest font-mono">Key Learnings & Impact</h4>
+            <p id="modal-project-impact" class="text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">Solidified deep algorithmic knowledge in local state handling...</p>
+          </div>
+
+          <!-- Tech Stack -->
+          <div class="space-y-3 pt-2">
+            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest font-mono">Tech Stack & Concepts Used</h4>
+            <div id="modal-project-tech-stack" class="flex flex-wrap gap-2">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE RESUME / CV OVERLAY MODAL -->
+    <div 
+      id="cv-modal-backdrop" 
+      class="fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm overflow-y-auto hidden animate-fade-in print:p-0 print:bg-white print:absolute"
+    >
+      <div 
+        id="cv-modal-content"
+        class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh] md:max-h-[90vh] animate-scale-up print:shadow-none print:rounded-none print:max-h-none print:w-full"
+      >
+        <!-- Header toolbar - hidden when printing -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-150 bg-gray-50 print:hidden shrink-0">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-[#005bbf]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+            </svg>
+            <span class="font-extrabold text-gray-800 text-sm tracking-tight sm:text-base">
+              KOPPULA UDAY KIRAN — Curriculum Vitae
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button 
+              id="cv-download-btn-header"
+              onclick="handleDownload()"
+              class="flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-[#005bbf] hover:bg-[#1A73E8] rounded-lg transition-colors cursor-pointer active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download CV</span>
+            </button>
+            <button 
+              id="cv-print-btn"
+              onclick="handlePrint()"
+              class="flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#005bbf] bg-blue-50 hover:bg-blue-100/70 border border-blue-200/50 rounded-lg transition-colors cursor-pointer active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-3a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2zm5-17h2a2 2 0 002-2H9a2 2 0 002 2h2" />
+              </svg>
+              <span>Print / PDF</span>
+            </button>
+            <button 
+              id="cv-close-btn"
+              class="p-1.5 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 transition-all cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- CV Document Content -->
+        <div class="flex-1 overflow-y-auto p-5 sm:p-10 md:p-14 bg-gray-50/50 print:bg-white print:p-0 print:overflow-visible selection:bg-blue-50 selection:text-[#005bbf]">
+          
+          <!-- Printable High-Fidelity Resume Document Frame -->
+          <div class="w-full bg-white border border-gray-200 shadow-lg rounded-xl p-6 sm:p-10 md:p-12 mx-auto max-w-[800px] font-sans text-gray-800 relative space-y-6 print:border-none print:shadow-none print:p-0 print:m-0">
+            
+            <!-- Candidate Header Title Block -->
+            <div class="text-center space-y-3 pb-4 border-b border-gray-200">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 uppercase tracking-wide">
+                KOPPULA UDAY KIRAN
+              </h1>
+              
+              <!-- Core Information Anchor Rows -->
+              <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs text-slate-700 font-medium">
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-red-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Chennai, India</span>
+                </span>
+                <span class="text-gray-300 hidden sm:inline">•</span>
+                <span 
+                  onclick="window.location.href = 'mailto:udaykiran10201@gmail.com';"
+                  class="flex items-center gap-1 hover:text-[#005bbf] transition-colors cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>udaykiran10201@gmail.com</span>
+                </span>
+                <span class="text-gray-300 hidden sm:inline">•</span>
+                <a href="tel:+919063766914" class="flex items-center gap-1 hover:text-[#005bbf] transition-colors">
+                  <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  <span>+91 9063766914</span>
+                </a>
+                <span class="text-gray-300 hidden sm:inline">•</span>
+                <a href="https://github.com/udaykiranhere" target="_blank" rel="noreferrer" class="flex items-center gap-1 hover:text-[#005bbf] transition-colors font-semibold">
+                  <svg class="w-3.5 h-3.5 text-gray-700 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                  </svg>
+                  <span>GitHub: udaykiranhere</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- SECTION 1: Career Objective -->
+            <div class="space-y-2 text-left">
+              <h2 class="text-base font-bold text-[#005bbf] uppercase tracking-wide border-b border-[#005bbf] pb-1">
+                Career Objective
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">
+                Motivated B.Tech AI & Data Science student with strong interest in programming, problem solving, and emerging technologies. Seeking an internship to apply Python, Data Structures & Algorithms, and AI fundamentals while contributing to innovative technology solutions.
+              </p>
+            </div>
+
+            <!-- SECTION 2: Grid column for Education + Technical Skills -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+              
+              <!-- Left Side: Education -->
+              <div class="space-y-2 text-left">
+                <h2 class="text-base font-bold text-[#005bbf] uppercase tracking-wide border-b border-[#005bbf] pb-1">
+                  Education
+                </h2>
+                <div class="space-y-1.5">
+                  <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">
+                    B.Tech - Artificial Intelligence & Data Science
+                  </h3>
+                  <p class="text-xs font-semibold text-slate-700 leading-tight">
+                    Vel Tech Rangarajan Dr. Sagunthala R&D Institute, Chennai
+                  </p>
+                  <p class="text-xs text-gray-500 font-mono mt-0.5 font-bold">
+                    2nd Year (4th Semester) | CGPA: 8.8 / 10
+                  </p>
+                </div>
+              </div>
+
+              <!-- Right Side: Technical Skills -->
+              <div class="space-y-2 text-left">
+                <h2 class="text-base font-bold text-[#005bbf] uppercase tracking-wide border-b border-[#005bbf] pb-1">
+                  Technical Skills
+                </h2>
+                <div class="space-y-1 text-xs text-slate-700 font-medium">
+                  <p><span class="font-extrabold text-[#005bbf]">Programming:</span> Python, JavaScript</p>
+                  <p><span class="font-extrabold text-[#005bbf]">Learning:</span> Data Structures & Algorithms, Prompt Engineering, Frontend Developer</p>
+                  <p><span class="font-extrabold text-[#005bbf]">Core Skills:</span> Problem Solving, Logical Thinking, Debugging, Teamwork</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- SECTION 3: Projects Line List -->
+            <div class="space-y-2 text-left pt-1">
+              <h2 class="text-base font-bold text-[#005bbf] uppercase tracking-wide border-b border-[#005bbf] pb-1">
+                Projects & Portfolio
+              </h2>
+              <div class="space-y-3">
+                <div class="text-xs sm:text-sm leading-relaxed text-justify">
+                  <h3 class="inline font-extrabold text-slate-900">
+                    Password Generator (Python)
+                  </h3>
+                  <span class="text-gray-400 font-semibold text-xs mx-1">—</span>
+                  <span class="text-slate-700 text-xs sm:text-sm">
+                    Generates secure random passwords based on user-defined criteria using Python's random module and list manipulation.
+                  </span>
+                </div>
+
+                <div class="text-xs sm:text-sm leading-relaxed text-justify">
+                  <h3 class="inline font-extrabold text-slate-900">
+                    Caesar Cipher Utility (Python)
+                  </h3>
+                  <span class="text-gray-400 font-semibold text-xs mx-1">—</span>
+                  <span class="text-slate-700 text-xs sm:text-sm">
+                    Encodes and decodes messages using the Caesar Cipher cryptography algorithm.
+                  </span>
+                </div>
+
+                <div class="text-xs sm:text-sm leading-relaxed text-justify">
+                  <h3 class="inline font-extrabold text-slate-900">
+                    Interactive Hangman Game (Python)
+                  </h3>
+                  <span class="text-gray-400 font-semibold text-xs mx-1">—</span>
+                  <span class="text-slate-700 text-xs sm:text-sm">
+                    A fully playable command-line Hangman game with random word selection, lives tracking, and ASCII art.
+                  </span>
+                </div>
+
+                <div class="text-xs sm:text-sm leading-relaxed text-justify">
+                  <h3 class="inline font-extrabold text-slate-900">
+                    Rock Paper Scissors (Python)
+                  </h3>
+                  <span class="text-gray-400 font-semibold text-xs mx-1">—</span>
+                  <span class="text-slate-700 text-xs sm:text-sm">
+                    Classic game simulation against computerized random choice opponents with multi-condition evaluation.
+                  </span>
+                </div>
+
+                <div class="text-xs sm:text-sm leading-relaxed text-justify">
+                  <h3 class="inline font-extrabold text-slate-900">
+                    Tip Calculator (Python)
+                  </h3>
+                  <span class="text-gray-400 font-semibold text-xs mx-1">—</span>
+                  <span class="text-slate-700 text-xs sm:text-sm">
+                    Splits restaurant bills and calculates tips per person using exact float parsing and formatting.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 5: Academic Strengths + Personal Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+              
+              <!-- Left Column: Academic Strengths -->
+              <div class="space-y-2 text-left">
+                <h2 class="text-base font-bold text-[#005bbf] uppercase tracking-wide border-b border-[#005bbf] pb-1">
+                  Academic Strengths
+                </h2>
+                <p class="text-xs text-slate-700 leading-relaxed text-justify">
+                  Strong interest in AI & Data Science, solid Python foundation, actively learning DSA and prompt engineering, quick learner with teamwork skills.
+                </p>
+              </div>
+
+              <!-- Right Column: Personal Details -->
+              <div class="space-y-2 text-left">
+                <h2 class="text-base font-bold text-[#005bbf] uppercase tracking-wide border-b border-[#005bbf] pb-1">
+                  Personal Details
+                </h2>
+                <div class="space-y-1 text-xs text-slate-750 font-medium">
+                  <p><span class="font-bold text-[#005bbf]">DOB:</span> 07 October 2006</p>
+                  <p><span class="font-bold text-[#005bbf]">Age:</span> 19 | <span class="font-bold text-[#005bbf]">Profession:</span> Student</p>
+                  <p><span class="font-bold text-[#005bbf]">LinkedIn:</span> <a href="https://www.linkedin.com/in/k-uday-kiran-a76a61334/" target="_blank" rel="noreferrer" class="text-slate-700 hover:text-[#005bbf] transition-colors font-semibold">K Koppula Uday Kiran</a></p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Bottom Margin Divider Statement -->
+            <div class="text-center text-[11px] text-gray-500 italic font-medium pt-8 border-t border-gray-150">
+              "I hereby declare that the above information is true and correct to the best of my knowledge."
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- HIGH-FIDELITY AWS CERTIFICATE MODAL OVERLAY -->
+    <div 
+      id="aws-cert-modal" 
+      class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto hidden animate-fade-in"
+    >
+      <div 
+        class="relative w-full max-w-2xl bg-[#0f172a] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-slate-800 animate-scale-up"
+      >
+        <!-- Modal header with close button -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#1e293b]/50 shrink-0">
+          <div class="space-y-0.5 text-left">
+            <span class="text-[10px] font-bold tracking-widest text-[#38bdf8] uppercase font-mono">Verified Credential</span>
+            <h2 class="text-sm font-extrabold text-white tracking-tight leading-tight">AWS Academy Certificate</h2>
+          </div>
+          <button 
+            onclick="closeAwsCertModal()"
+            class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-all cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Certificate Container -->
+        <div class="p-6 sm:p-10 relative overflow-hidden bg-[#111827] text-left select-none">
+          <!-- Geometric Background Lines in AWS Theme -->
+          <svg class="absolute top-0 left-0 h-full w-2/3 text-slate-800/15 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M-10,0 L120,130 M-10,15 L120,145 M-10,30 L120,160 M-10,-15 L120,115 M-10,-30 L120,100" stroke="currentColor" stroke-width="0.3" fill="none"/>
+            <path d="M120,0 L-10,130 M120,15 L-10,145 M120,30 L-10,160 M120,-15 L-10,115 M120,-30 L-10,100" stroke="currentColor" stroke-width="0.3" fill="none"/>
+            <circle cx="20" cy="50" r="15" stroke="currentColor" stroke-width="0.2" fill="none" class="text-sky-500/5"/>
+          </svg>
+
+          <div class="relative flex flex-col justify-between h-full min-h-[360px] space-y-6 z-10">
+            <!-- Top Logo Header -->
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="px-2.5 py-1 bg-sky-500/10 text-sky-400 text-[10px] font-bold font-mono tracking-widest uppercase rounded border border-sky-500/20">
+                  GEN AI FOUNDATIONS
+                </span>
+              </div>
+              
+              <!-- AWS Academy Logo Replica -->
+              <div class="flex flex-col items-end">
+                <div class="flex items-center gap-1">
+                  <span class="text-xl font-black tracking-tight text-white leading-none">aws</span>
+                  <span class="text-xs text-slate-300 font-light border-l border-slate-700 pl-1.5 leading-none font-sans">academy</span>
+                </div>
+                <!-- Orange smile curve -->
+                <svg class="w-10 h-2.5 text-[#ff9900]" viewBox="0 0 100 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 2C30 15 70 15 95 2" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Recipient Name Block -->
+            <div class="space-y-4 my-auto">
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-slate-400 font-mono tracking-widest uppercase">GRADUATE RECIPIENT</span>
+                <h1 class="text-2xl sm:text-3.5xl font-black text-white uppercase tracking-wide leading-none font-sans">
+                  KOPPULA UDAY KIRAN
+                </h1>
+              </div>
+              
+              <div class="space-y-1">
+                <p class="text-xs text-slate-400 font-medium">Certificate of Completion for</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#38bdf8] leading-snug">
+                  AWS Academy Graduate - Generative AI Foundations
+                </h2>
+              </div>
+            </div>
+
+            <!-- Credentials Metadata Blocks -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-slate-800/85">
+              <div class="space-y-1">
+                <p class="text-[10px] font-extrabold text-slate-400 font-mono uppercase tracking-wider">Duration Completed</p>
+                <p class="text-sm font-bold text-white">12 Hours</p>
+              </div>
+              <div class="space-y-1">
+                <p class="text-[10px] font-extrabold text-slate-400 font-mono uppercase tracking-wider">Issue Date</p>
+                <p class="text-sm font-bold text-white">Sep 10, 2025</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1 space-y-1">
+                <p class="text-[10px] font-extrabold text-slate-400 font-mono uppercase tracking-wider">Digital Badge Reference</p>
+                <span class="text-[11px] font-bold text-[#38bdf8] select-all cursor-text font-mono break-all leading-tight block hover:underline">
+                  90a52e63-bda1-4a0f-b442-15ad83be7fc5
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer view instructions / actions -->
+        <div class="bg-slate-900 border-t border-slate-800 px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <p class="text-[10px] font-bold text-slate-400 font-mono uppercase">
+            Official Badge Issued on Credly Directory
+          </p>
+          <a 
+            href="https://www.credly.com/badges/90a52e63-bda1-4a0f-b442-15ad83be7fc5" 
+            target="_blank" 
+            rel="noreferrer" 
+            class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer"
+          >
+            <span>Verify on Credly</span>
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIGH-FIDELITY INFOSYS CERTIFICATE MODAL OVERLAY -->
+    <div 
+      id="infosys-cert-modal" 
+      class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto hidden animate-fade-in"
+    >
+      <div 
+        class="relative w-full max-w-2xl bg-gray-50 rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-gray-300 animate-scale-up"
+      >
+        <!-- Modal header with close button -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-white shrink-0">
+          <div class="space-y-0.5 text-left">
+            <span class="text-[10px] font-bold tracking-widest text-[#007cc3] uppercase font-mono">Verified Credential</span>
+            <h2 class="text-sm font-extrabold text-slate-950 tracking-tight leading-tight">Infosys Springboard Certificate</h2>
+          </div>
+          <button 
+            onclick="closeInfosysCertModal()"
+            class="p-1.5 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 transition-all cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Certificate Container -->
+        <div class="p-6 sm:p-10 relative overflow-hidden bg-white text-slate-800 text-left select-none border-b border-gray-100">
+          <!-- Elegant Diagonal Corporate Colored Bands (Replica of top-left corner) -->
+          <div class="absolute top-0 left-0 w-48 h-48 overflow-hidden pointer-events-none z-0">
+            <div class="bg-[#1b75bc] text-white text-[9px] font-extrabold uppercase tracking-widest text-center py-2.5 w-64 -rotate-45 -translate-x-16 translate-y-7 shadow-sm">
+              Certificate
+            </div>
+            <!-- Orange chevron beneath -->
+            <div class="absolute top-11 left-0 w-24 h-16 bg-[#eb5c24] -rotate-45 -translate-x-12 opacity-90 z-0"></div>
+          </div>
+          <!-- Bottom left blue corner triangle -->
+          <div class="absolute bottom-0 left-0 w-0 h-0 border-t-[50px] border-t-transparent border-l-[50px] border-l-[#1b75bc] pointer-events-none z-0"></div>
+
+          <div class="relative flex flex-col justify-between h-full min-h-[360px] space-y-6 z-10">
+            <!-- Top Logo Header -->
+            <div class="flex justify-end items-start">
+              <!-- Infosys Springboard Logo Replica -->
+              <div class="flex items-center gap-1.5">
+                <span class="text-xl font-black text-[#007cc3] tracking-wide font-sans leading-none">Infosys</span>
+                <span class="text-xs text-[#f26522] font-semibold border-l border-gray-300 pl-1.5 leading-none font-sans uppercase tracking-wider">springboard</span>
+              </div>
+            </div>
+
+            <!-- Recipient Name Block (Repeated Twice, exactly as photographed in user cert!) -->
+            <div class="space-y-4 my-auto pl-4 text-right">
+              <div class="space-y-1">
+                <span class="text-xs font-extrabold text-gray-400 font-mono tracking-widest uppercase">RECIPIENT GRADUATE</span>
+                <h1 class="text-2xl sm:text-3xl font-black text-gray-950 uppercase tracking-wide leading-none font-sans">
+                  KOPPULA UDAY KIRAN
+                </h1>
+                <h1 class="text-2xl sm:text-3xl font-black text-gray-950 uppercase tracking-wide leading-none font-sans mt-1">
+                  KOPPULA UDAY KIRAN
+                </h1>
+              </div>
+              
+              <p class="text-xs italic text-gray-500 font-serif">has successfully completed the course</p>
+            </div>
+
+            <!-- Course Title Block -->
+            <div class="space-y-4 pl-4 text-right">
+              <h2 class="text-base sm:text-xl font-black text-gray-900 leading-tight">
+                Python Concurrent Programming: Introduction to Concurrent Programming
+              </h2>
+              
+              <!-- Credentials Metadata Blocks -->
+              <div class="flex flex-wrap justify-end gap-x-6 gap-y-1.5 text-xs text-gray-500 font-medium font-mono uppercase tracking-wide">
+                <p class="flex items-center gap-1">
+                  <span class="font-bold text-gray-800">Subject:</span> Python
+                </p>
+                <span>•</span>
+                <p class="flex items-center gap-1">
+                  <span class="font-bold text-gray-800">Duration:</span> 1 hr 29 m
+                </p>
+                <span>•</span>
+                <p class="flex items-center gap-1 text-gray-800">
+                  <span>on October 18, 2025</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Right Badge Replica -->
+          <div class="absolute bottom-6 right-6 w-16 h-16 rounded-full border-4 border-double border-slate-900/40 flex items-center justify-center font-mono font-bold text-slate-800 rotate-12 bg-white/50 z-10 pointer-events-none">
+            <div class="text-center leading-none">
+              <span class="text-[8px] block tracking-widest uppercase font-semibold text-slate-500">CLASS</span>
+              <span class="text-sm">2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer view instructions / actions -->
+        <div class="bg-white border-t border-gray-200 px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <p class="text-[10px] font-bold text-gray-500 font-mono uppercase">
+            Official Course Certified on Infosys Directory
+          </p>
+          <a 
+            href="https://infosysspringboard.onwingspan.com" 
+            target="_blank" 
+            rel="noreferrer" 
+            class="px-4 py-2 bg-[#007cc3] hover:bg-[#006099] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer"
+          >
+            <span>Verify on Springboard</span>
+            <svg class="w-3.5 h-3.5 text-sky-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODERN FEEDBACK SUCCESS TOAST -->
+    <div 
+      id="contact-success-toast" 
+      class="fixed bottom-6 right-6 z-50 bg-slate-900 border border-slate-800 text-white rounded-xl shadow-xl px-4 py-3.5 items-center gap-3 animate-fade-in hidden"
+    >
+      <div class="w-8 h-8 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 rounded-lg flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="text-left space-y-0.5 pr-2">
+        <p class="text-xs font-bold font-sans">Message Sent Successfully!</p>
+        <p class="text-[10px] font-semibold text-gray-400">Thank you, I will get back to you shortly.</p>
+      </div>
+      <button 
+        id="toast-close-btn"
+        class="text-gray-400 hover:text-white transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- MAIN MODULE LOADING SCRIPT -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
